@@ -1,0 +1,421 @@
+/* news.styles.css */
+
+.NewsBox {
+    border: 2px solid #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+    padding: 25px 30px;
+    height: 100%;
+    justify-content: flex-start;
+    border-radius: 28px;
+    position: relative;
+    color: white;
+    /* Убрал overflow-y: auto - теперь все видно */
+}
+
+.News {
+    height: 948px;
+    min-width: 500px;
+    /* УВЕЛИЧИЛ ВЫСОТУ с 700px до 850px */
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    background: #f8f9fa;
+}
+
+.News:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Заголовок */
+.newsHeader {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.newsTitleSection {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.newsTitle {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.categoryInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.categoryEmoji {
+    font-size: 20px;
+}
+
+.categoryName {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Выбор категории */
+.categorySelector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.categorySelect {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    min-width: 160px;
+}
+
+.categorySelect option {
+    background: #333;
+    color: white;
+}
+
+.refreshNewsButton {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.refreshNewsButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(180deg);
+}
+
+/* Список новостей - ГРИД */
+.newsList {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Одна колонка для полной видимости */
+    gap: 15px;
+    width: 100%;
+    flex: 1;
+    /* Убрал overflow-y: auto */
+}
+
+/* Карточка новости */
+.newsCard {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    /* Изменил на горизонтальное расположение */
+    height: 220px;
+    /* Уменьшил высоту для горизонтального вида */
+    min-height: 220px;
+}
+
+.newsCard:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.newsImageContainer {
+    position: relative;
+    width: 200px;
+    /* Фиксированная ширина для изображения */
+    height: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.newsImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.newsCard:hover .newsImage {
+    transform: scale(1.05);
+}
+
+.newsImagePlaceholder {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.newsSource {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sourceName {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.newsDate {
+    font-size: 12px;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+/* Контент новости */
+.newsContent {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Распределить пространство */
+}
+
+.newsCardTitle {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+    color: white;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Ограничить заголовок 2 строками */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.newsCardDescription {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin: 0 0 15px 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /* Ограничить описание 3 строками */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.newsAuthor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.authorLabel {
+    font-weight: 600;
+}
+
+.readMoreButton {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: auto;
+}
+
+.readMoreButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(3px);
+}
+
+/* Статистика */
+.newsStats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+.statsItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.statsLabel {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.statsValue {
+    font-size: 16px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+/* Состояния загрузки и ошибки */
+.NewsBox.loading,
+.NewsBox.error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    height: 100%;
+}
+
+.loadingSpinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.errorText {
+    font-size: 16px;
+    margin: 0;
+}
+
+.demoNote {
+    font-size: 14px;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 550px) {
+    .News {
+        min-width: 100%;
+        height: 900px;
+        /* Увеличил для мобилок */
+    }
+
+    .NewsBox {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .newsHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .newsTitleSection {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .categorySelector {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .categorySelect {
+        flex: 1;
+        max-width: none;
+    }
+
+    /* На мобильных - вертикальные карточки */
+    .newsCard {
+        flex-direction: column;
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .newsImageContainer {
+        width: 100%;
+        height: 160px;
+    }
+
+    .newsCardTitle {
+        font-size: 16px;
+    }
+
+    .newsCardDescription {
+        font-size: 13px;
+    }
+}
+
+/* Для средних экранов */
+@media (max-width: 900px) and (min-width: 551px) {
+    .News {
+        height: 880px;
+    }
+
+    .newsCard {
+        height: 240px;
+    }
+
+    .newsImageContainer {
+        width: 180px;
+    }
+}

@@ -1,0 +1,30 @@
+#root {
+  max-width: 1280px;
+  padding: 2rem;
+  text-align: center;
+  height: 100vh;
+}
+
+.appWidget {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.appNews {
+  display: flex;
+  flex-direction: column;
+}
+
+.Widget {
+  padding-left: calc(40% - 400px);
+  padding-right: calc(40% - 400px);
+}
+
+.WidgetBox {
+  gap: 50px;
+  height: 300px;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 50px;
+}

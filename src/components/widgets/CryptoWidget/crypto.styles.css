@@ -1,0 +1,255 @@
+/* crypto.styles.css */
+
+.crypto {
+    border: 2px solid #ffffff;
+    min-width: 500px;
+    height: 300px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.crypto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cryptoBox {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 20px 30px;
+    height: 100%;
+    justify-content: space-between;
+    border-radius: 28px;
+    position: relative;
+    color: white;
+}
+
+/* Заголовок */
+.cryptoHeader {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cryptoSelector {
+    flex: 1;
+}
+
+.cryptoSelect {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    width: 200px;
+}
+
+.cryptoSelect option {
+    background: #333;
+    color: white;
+}
+
+.cryptoInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cryptoIcon {
+    width: 24px;
+    height: 24px;
+}
+
+.cryptoName {
+    font-size: 16px;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cryptoSymbol {
+    font-size: 14px;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+/* Основная цена */
+.cryptoMain {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cryptoPrice {
+    text-align: left;
+    font-size: 42px;
+    margin: 0;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.cryptoChange {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.cryptoChange.positive {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+}
+
+.cryptoChange.negative {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.changeValue {
+    font-weight: 700;
+}
+
+.change24h {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Детали */
+.cryptoDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.cryptoStat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statLabel {
+    opacity: 0.9;
+}
+
+.statValue {
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cryptoUpdate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* Кнопка обновления */
+.refreshButton {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.refreshButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(180deg);
+}
+
+/* Состояния загрузки и ошибки */
+.cryptoBox.loading,
+.cryptoBox.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.errorText {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+}
+
+.retryButton {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.retryButton:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 550px) {
+    .crypto {
+        min-width: 100%;
+        height: 300px;
+    }
+
+    .cryptoBox {
+        padding: 15px 20px;
+    }
+
+    .cryptoHeader {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .cryptoSelect {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .cryptoPrice {
+        font-size: 36px;
+    }
+
+    .cryptoChange {
+        font-size: 14px;
+    }
+}
